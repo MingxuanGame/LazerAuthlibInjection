@@ -1,7 +1,8 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.IO;
-using osu.Framework.Extensions;
+using System.Security.Cryptography;
 
 namespace osu.Game.Rulesets.EnhancedAuth;
 
@@ -23,7 +24,7 @@ public class RulesetHashCache
 
             Ruleset instance = rulesetInfo.CreateInstance();
             using var str = File.OpenRead(instance.GetType().Assembly.Location);
-            RulesetsHashes[instance.ShortName] = str.ComputeMD5Hash();
+            RulesetsHashes[instance.ShortName] = Convert.ToHexStringLower(SHA256.HashData(str));
 
             if (rulesetInfo.OnlineID >= 0)
             {
